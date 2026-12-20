@@ -4,11 +4,11 @@
 
 # Marvel Multiverse Archive
 
-An interactive archive of **234 Marvel movies and series** across **10 universes** — every title placed on a visual timeline, with explained connections between worlds.
+The published homepage is a phase-filtered MCU guide with search, title details, and a local watchlist. The multiverse-map application remains in `src/`.
 
-Live: [marvel-multiverse-map.vercel.app](https://marvel-multiverse-map.vercel.app)
+Live: [mateisemail-netizen.github.io/Marvel](https://mateisemail-netizen.github.io/Marvel/)
 
-## What's inside
+## What's inside the map application
 
 **Three views of the same archive:**
 
