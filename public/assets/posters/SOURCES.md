@@ -1,6 +1,6 @@
 # Prototype poster sources
 
-The poster thumbnails in this folder were fetched from the English Wikipedia page-summary API on September 9, 2026 for use in this private interface prototype. Each corresponding page retains its own attribution and non-free-use information.
+The poster thumbnails in this folder were fetched from the English Wikipedia page-summary API on September 9, 2026. Each corresponding page retains its attribution and non-free-use information; public display is based on authorization confirmed by the project owner.
 
 - [Iron Man (2008)](https://en.wikipedia.org/wiki/Iron_Man_(2008_film))
 - [The Avengers (2012)](https://en.wikipedia.org/wiki/The_Avengers_(2012_film))
