@@ -213,7 +213,7 @@ const CHRONOLOGICAL_STYLES = `
   background:
     radial-gradient(circle at 50% -8%, color-mix(in srgb, var(--chronological-accent) 18%, transparent), transparent 36%),
     linear-gradient(180deg, rgba(3, 6, 11, .42), rgba(2, 4, 8, .97)),
-    url('/assets/cosmic-archive-bg.png') center / cover fixed;
+    url('./assets/cosmic-archive-bg.png') center / cover fixed;
   scrollbar-color: #3b4556 #080b10;
 }
 .chronological-order::before {

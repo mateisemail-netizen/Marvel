@@ -90,26 +90,26 @@ const slugify = (value: string) => value
   .replace(/^-|-$/g, '')
 
 const posterByTitle: Record<string, string> = {
-  'mcu:Iron Man': '/assets/posters/iron-man.jpg',
-  'mcu:The Avengers': '/assets/posters/the-avengers.jpg',
-  'mcu:Avengers: Endgame': '/assets/posters/avengers-endgame.jpg',
-  'mcu:Spider-Man: Far From Home': '/assets/posters/spider-man-far-from-home.jpg',
-  'mcu:Spider-Man: No Way Home': '/assets/posters/spider-man-no-way-home.jpg',
-  'mcu:Doctor Strange in the Multiverse of Madness': '/assets/posters/doctor-strange-multiverse.jpg',
-  'mcu:Deadpool & Wolverine': '/assets/posters/deadpool-wolverine.jpg',
-  'mcu:The Fantastic Four: First Steps': '/assets/posters/fantastic-four-first-steps.jpg',
-  'fox:X-Men': '/assets/posters/x-men.jpg',
-  'fox:Logan': '/assets/posters/logan.jpg',
-  'fox:Deadpool': '/assets/posters/deadpool.png',
-  'raimi:Spider-Man': '/assets/posters/spider-man-2002.jpg',
-  'raimi:Spider-Man 2': '/assets/posters/spider-man-2.jpg',
-  'raimi:Spider-Man 3': '/assets/posters/spider-man-3.jpg',
-  'amazing:The Amazing Spider-Man': '/assets/posters/amazing-spider-man.jpg',
-  'amazing:The Amazing Spider-Man 2': '/assets/posters/amazing-spider-man-2.jpg',
-  'sony:Venom': '/assets/posters/venom.png',
-  'sony:Venom: Let There Be Carnage': '/assets/posters/venom-carnage.jpg',
-  'legacy:Blade': '/assets/posters/blade.jpg',
-  'animation:Spider-Man: Into the Spider-Verse': '/assets/posters/spider-verse.png',
+  'mcu:Iron Man': './assets/posters/iron-man.jpg',
+  'mcu:The Avengers': './assets/posters/the-avengers.jpg',
+  'mcu:Avengers: Endgame': './assets/posters/avengers-endgame.jpg',
+  'mcu:Spider-Man: Far From Home': './assets/posters/spider-man-far-from-home.jpg',
+  'mcu:Spider-Man: No Way Home': './assets/posters/spider-man-no-way-home.jpg',
+  'mcu:Doctor Strange in the Multiverse of Madness': './assets/posters/doctor-strange-multiverse.jpg',
+  'mcu:Deadpool & Wolverine': './assets/posters/deadpool-wolverine.jpg',
+  'mcu:The Fantastic Four: First Steps': './assets/posters/fantastic-four-first-steps.jpg',
+  'fox:X-Men': './assets/posters/x-men.jpg',
+  'fox:Logan': './assets/posters/logan.jpg',
+  'fox:Deadpool': './assets/posters/deadpool.png',
+  'raimi:Spider-Man': './assets/posters/spider-man-2002.jpg',
+  'raimi:Spider-Man 2': './assets/posters/spider-man-2.jpg',
+  'raimi:Spider-Man 3': './assets/posters/spider-man-3.jpg',
+  'amazing:The Amazing Spider-Man': './assets/posters/amazing-spider-man.jpg',
+  'amazing:The Amazing Spider-Man 2': './assets/posters/amazing-spider-man-2.jpg',
+  'sony:Venom': './assets/posters/venom.png',
+  'sony:Venom: Let There Be Carnage': './assets/posters/venom-carnage.jpg',
+  'legacy:Blade': './assets/posters/blade.jpg',
+  'animation:Spider-Man: Into the Spider-Verse': './assets/posters/spider-verse.png',
 }
 
 // Logos stay separate from posters so the map can remain a title-archive rather
@@ -121,13 +121,13 @@ const logoByTitle: Record<string, string> = logoManifest
 // Same-titled records in different continuities share a universe:title key, so
 // films that need distinct artwork are overridden here by catalog id.
 const logoById: Record<string, string> = {
-  'legacy-captain-america-1944': '/assets/logos/legacy-captain-america-1944.png',
-  'legacy-captain-america-1979': '/assets/logos/legacy-captain-america-1979.png',
-  'legacy-captain-america-1990': '/assets/logos/legacy-captain-america-1990.png',
-  'legacy-fantastic-four-2005': '/assets/logos/legacy-fantastic-four-2005.png',
-  'legacy-fantastic-four-2015': '/assets/logos/legacy-fantastic-four-2015.png',
-  'legacy-the-punisher-1989': '/assets/logos/legacy-the-punisher-1989.png',
-  'legacy-the-punisher-2004': '/assets/logos/legacy-the-punisher-2004.png',
+  'legacy-captain-america-1944': './assets/logos/legacy-captain-america-1944.png',
+  'legacy-captain-america-1979': './assets/logos/legacy-captain-america-1979.png',
+  'legacy-captain-america-1990': './assets/logos/legacy-captain-america-1990.png',
+  'legacy-fantastic-four-2005': './assets/logos/legacy-fantastic-four-2005.png',
+  'legacy-fantastic-four-2015': './assets/logos/legacy-fantastic-four-2015.png',
+  'legacy-the-punisher-1989': './assets/logos/legacy-the-punisher-1989.png',
+  'legacy-the-punisher-2004': './assets/logos/legacy-the-punisher-2004.png',
 }
 
 const featuredTitles = new Set([

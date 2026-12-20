@@ -11,7 +11,7 @@ export const releaseLogoPath = (logo?: string) => {
   if (!logo) return undefined
   const filename = logo.split('/').pop()
   if (!filename) return logo
-  return `/assets/logos/release/${filename.replace(/\.(?:svg|png|webp)$/i, '.png')}`
+  return `./assets/logos/release/${filename.replace(/\.(?:svg|png|webp)$/i, '.png')}`
 }
 
 /** Shared bounded asset path for non-release archive surfaces. */

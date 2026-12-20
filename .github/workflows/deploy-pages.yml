@@ -1,11 +1,17 @@
-name: Deploy standalone Marvel archive
+name: Deploy Marvel archive
 
 on:
   push:
     branches:
       - main
     paths:
-      - "standalone/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "src/**"
+      - "public/**"
+      - "vite.config.*"
+      - "tsconfig*.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -27,12 +33,21 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build site
+        run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload standalone site
+      - name: Upload built site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: standalone
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -379,7 +379,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   background-image:
     linear-gradient(90deg, rgba(3, 5, 8, .82), rgba(4, 7, 12, .38) 18%, rgba(3, 5, 8, .4) 82%, rgba(3, 5, 8, .84)),
     linear-gradient(180deg, rgba(2, 4, 7, .54), rgba(2, 4, 7, .72)),
-    url('/assets/cosmic-archive-bg.png');
+    url('./assets/cosmic-archive-bg.png');
   background-size: cover;
   background-position: center;
 }
@@ -1053,7 +1053,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   background:
     radial-gradient(circle at 50% -12%, color-mix(in srgb, var(--release-accent) 17%, transparent), transparent 35%),
     linear-gradient(180deg, rgba(4, 7, 12, .35), rgba(3, 5, 8, .94)),
-    url('/assets/cosmic-archive-bg.png') center / cover fixed;
+    url('./assets/cosmic-archive-bg.png') center / cover fixed;
   scrollbar-color: #364154 #080b10;
 }
 .release-order::before {
