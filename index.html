@@ -84,6 +84,16 @@
         </button>
       </div>
     </div>
+    <div class="max-w-7xl mx-auto px-4 pb-4 flex justify-end">
+      <div class="inline-flex gap-1 rounded-full border border-slate-700 bg-slate-950 p-1" role="group" aria-label="Movie order">
+        <button id="releaseOrderBtn" type="button" aria-pressed="true" class="rounded-full bg-red-700 px-4 py-1.5 text-sm font-semibold text-white transition">
+          Release order
+        </button>
+        <button id="timelineOrderBtn" type="button" aria-pressed="false" class="rounded-full px-4 py-1.5 text-sm font-semibold text-slate-400 transition hover:text-white">
+          MCU timeline
+        </button>
+      </div>
+    </div>
   </header>
 
   <!-- Main Content Grid -->
@@ -115,6 +125,11 @@
             <span id="modalYear"><i class="fa-regular fa-calendar mr-1"></i></span>
             <span id="modalType"><i class="fa-solid fa-tv mr-1"></i></span>
             <span id="modalRating" class="text-amber-400 font-bold"><i class="fa-solid fa-star mr-1"></i></span>
+          </div>
+
+          <div id="modalTimelineDetails" class="hidden mb-4 rounded-xl border border-cyan-900 bg-slate-950/70 p-3">
+            <p class="text-sm font-bold text-cyan-300">In-universe: <span id="modalActionYears"></span></p>
+            <p id="modalTimelineNote" class="mt-1 text-sm leading-relaxed text-slate-300"></p>
           </div>
 
           <p id="modalDescription" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
@@ -206,8 +221,52 @@
       { title: "Avengers: Secret Wars", phase: "Upcoming", type: "Movie", year: 2027, rating: "TBD", description: "The grand finale of the Multiverse Saga bringing together iconic heroes across worlds.", poster: "https://upload.wikimedia.org/wikipedia/en/1/1a/Avengers_Secret_Wars_poster.jpg" }
     ];
 
+    const timelineData = [
+      { title: "Captain America: The First Avenger", saga: "The Infinity Saga", actionYears: "1942–1945", note: "Main WWII story; framed by scenes in 2011/2012." },
+      { title: "Captain Marvel", saga: "The Infinity Saga", actionYears: "1995", note: "Includes flashbacks to 1989." },
+      { title: "Iron Man", saga: "The Infinity Saga", actionYears: "2008", note: "May–November 2008." },
+      { title: "Iron Man 2", saga: "The Infinity Saga", actionYears: "2010", note: "May 2010 (“Fury’s Big Week”)." },
+      { title: "The Incredible Hulk", saga: "The Infinity Saga", actionYears: "2010", note: "Overlaps with Iron Man 2." },
+      { title: "Thor", saga: "The Infinity Saga", actionYears: "2010", note: "Overlaps with Iron Man 2 and The Incredible Hulk." },
+      { title: "The Avengers", saga: "The Infinity Saga", actionYears: "2012", note: "May 2012; Battle of New York." },
+      { title: "Thor: The Dark World", saga: "The Infinity Saga", actionYears: "2013", note: "November 2013." },
+      { title: "Iron Man 3", saga: "The Infinity Saga", actionYears: "2013", note: "December 2013; opens with a 1999 flashback. The placement follows Marvel’s official timeline book." },
+      { title: "Captain America: The Winter Soldier", saga: "The Infinity Saga", actionYears: "2014", note: "Spring 2014." },
+      { title: "Guardians of the Galaxy", saga: "The Infinity Saga", actionYears: "2014", note: "Summer 2014; opens in 1988." },
+      { title: "Guardians of the Galaxy Vol. 2", saga: "The Infinity Saga", actionYears: "2014", note: "Autumn 2014, a few months after Vol. 1." },
+      { title: "Avengers: Age of Ultron", saga: "The Infinity Saga", actionYears: "2015", note: "Spring 2015." },
+      { title: "Ant-Man", saga: "The Infinity Saga", actionYears: "2015", note: "Summer 2015." },
+      { title: "Captain America: Civil War", saga: "The Infinity Saga", actionYears: "2016", note: "Spring 2016." },
+      { title: "Black Widow", saga: "The Infinity Saga", actionYears: "2016", note: "Immediately after Civil War; the post-credits scene jumps to 2024." },
+      { title: "Black Panther", saga: "The Infinity Saga", actionYears: "2016", note: "One week after Civil War." },
+      { title: "Spider-Man: Homecoming", saga: "The Infinity Saga", actionYears: "2016", note: "Autumn 2016, two months after Civil War." },
+      { title: "Doctor Strange", saga: "The Infinity Saga", actionYears: "2016–2017", note: "Spans roughly a year, from early 2016 into early 2017." },
+      { title: "Thor: Ragnarok", saga: "The Infinity Saga", actionYears: "2017", note: "Autumn 2017, leading directly into Infinity War." },
+      { title: "Ant-Man and the Wasp", saga: "The Infinity Saga", actionYears: "2018", note: "Spring 2018; overlaps with Infinity War." },
+      { title: "Avengers: Infinity War", saga: "The Infinity Saga", actionYears: "2018", note: "Spring 2018; the Snap." },
+      { title: "Avengers: Endgame", saga: "The Infinity Saga", actionYears: "2023", note: "Opens in 2018, then jumps five years to October 2023; time travel reaches 2012, 2013, 2014, and 1970." },
+      { title: "Shang-Chi and the Legend of the Ten Rings", saga: "The Multiverse Saga", actionYears: "2024", note: "Early spring 2024, around the Qingming Festival." },
+      { title: "Spider-Man: Far From Home", saga: "The Multiverse Saga", actionYears: "2024", note: "Summer 2024, eight months after Endgame." },
+      { title: "Eternals", saga: "The Multiverse Saga", actionYears: "2024", note: "Autumn 2024; includes flashbacks spanning 7,000 years." },
+      { title: "Spider-Man: No Way Home", saga: "The Multiverse Saga", actionYears: "2024", note: "Summer through late 2024, picking up right after Far From Home." },
+      { title: "Doctor Strange in the Multiverse of Madness", saga: "The Multiverse Saga", actionYears: "2024", note: "Late 2024." },
+      { title: "Black Panther: Wakanda Forever", saga: "The Multiverse Saga", actionYears: "2025", note: "Spring 2025." },
+      { title: "Thor: Love and Thunder", saga: "The Multiverse Saga", actionYears: "2025", note: "Autumn 2025." },
+      { title: "Ant-Man and the Wasp: Quantumania", saga: "The Multiverse Saga", actionYears: "2026", note: "Early 2026; primarily in the Quantum Realm." },
+      { title: "Guardians of the Galaxy Vol. 3", saga: "The Multiverse Saga", actionYears: "2026", note: "Spring 2026." },
+      { title: "The Marvels", saga: "The Multiverse Saga", actionYears: "2026", note: "Mid-to-late 2026." },
+      { title: "Deadpool & Wolverine", saga: "The Multiverse Saga", actionYears: "2024 / Outside Time", note: "Begins in March 2024 on Earth-10005, then moves into the TVA and the Void." },
+      { title: "Captain America: Brave New World", saga: "The Multiverse Saga", actionYears: "2026–2027", note: "Opens in November 2026; the main plot runs through early 2027." },
+      { title: "Thunderbolts*", saga: "The Multiverse Saga", actionYears: "2027", note: "Later in 2027, following Brave New World." },
+      { title: "The Fantastic Four: First Steps", saga: "The Multiverse Saga", actionYears: "1960s · Earth-828", note: "Retrofuturistic 1960s setting in an alternate universe, Earth-828." },
+      { title: "Spider-Man: Brand New Day", saga: "The Multiverse Saga", actionYears: "2028", note: "Four years after No Way Home." },
+      { title: "Avengers: Doomsday", saga: "The Multiverse Saga", actionYears: "2028+", note: "Follows Brand New Day across Earth-616, Earth-828, and Earth-10005." }
+    ];
+    const timelineByTitle = new Map(timelineData.map((entry, index) => [entry.title, { ...entry, index }]));
+
     let watchlist = JSON.parse(localStorage.getItem('mcu_watchlist') || '[]');
     let activePhase = 'ALL';
+    let orderMode = 'release';
     let searchQuery = '';
     let showOnlyWatchlist = false;
 
@@ -217,6 +276,8 @@
     const watchlistCount = document.getElementById('watchlistCount');
     const noResults = document.getElementById('noResults');
     const phaseFilterContainer = document.getElementById('phaseFilterContainer');
+    const releaseOrderBtn = document.getElementById('releaseOrderBtn');
+    const timelineOrderBtn = document.getElementById('timelineOrderBtn');
 
     const detailModal = document.getElementById('detailModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
@@ -228,6 +289,9 @@
     const modalRating = document.getElementById('modalRating');
     const modalDescription = document.getElementById('modalDescription');
     const modalWatchlistBtn = document.getElementById('modalWatchlistBtn');
+    const modalTimelineDetails = document.getElementById('modalTimelineDetails');
+    const modalActionYears = document.getElementById('modalActionYears');
+    const modalTimelineNote = document.getElementById('modalTimelineNote');
 
     let currentModalMovie = null;
 
@@ -257,7 +321,12 @@
     function render() {
       watchlistCount.textContent = watchlist.length;
 
-      const filtered = moviesData.filter(movie => {
+      const source = orderMode === 'timeline'
+        ? moviesData
+          .filter(movie => timelineByTitle.has(movie.title))
+          .sort((a, b) => timelineByTitle.get(a.title).index - timelineByTitle.get(b.title).index)
+        : moviesData;
+      const filtered = source.filter(movie => {
         const matchesPhase = activePhase === 'ALL' || movie.phase === activePhase;
         const matchesSearch = movie.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                               movie.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -273,10 +342,17 @@
       }
 
       noResults.classList.add('hidden');
+      let previousSaga = '';
       grid.innerHTML = filtered.map(movie => {
         const isUpcoming = movie.phase === "Upcoming";
+        const timeline = timelineByTitle.get(movie.title);
+        const sagaHeading = orderMode === 'timeline' && timeline.saga !== previousSaga
+          ? `<div class="col-span-full border-b border-slate-700 pb-2 pt-4 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">${timeline.saga}</div>`
+          : '';
+        if (orderMode === 'timeline') previousSaga = timeline.saga;
 
         return `
+          ${sagaHeading}
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-lg hover:border-slate-600 transition flex flex-col group cursor-pointer" onclick="openModal('${movie.title.replace(/'/g, "\'")}')">
             <div class="relative aspect-[2/3] bg-slate-950 overflow-hidden">
               <img src="${movie.poster}" alt="${movie.title}"
@@ -290,9 +366,10 @@
               <div>
                 <h3 class="font-bold text-white text-sm line-clamp-1 group-hover:text-red-400 transition">${movie.title}</h3>
                 <div class="flex items-center justify-between text-xs text-slate-400 mt-1">
-                  <span>${movie.year}</span>
+                  <span>Release ${movie.year}</span>
                   <span class="text-amber-400 font-semibold"><i class="fa-solid fa-star text-[10px]"></i> ${movie.rating}</span>
                 </div>
+                ${timeline ? `<p class="mt-1 text-xs font-semibold text-cyan-300">Action ${timeline.actionYears}</p>` : ''}
               </div>
             </div>
           </div>
@@ -307,10 +384,16 @@
 
       modalTitle.textContent = movie.title;
       modalPhase.textContent = movie.phase;
-      modalYear.innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${movie.year}`;
+      modalYear.innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> Release ${movie.year}`;
       modalType.innerHTML = `<i class="fa-solid fa-tv mr-1"></i> ${movie.type}`;
       modalRating.innerHTML = `<i class="fa-solid fa-star mr-1"></i> ${movie.rating}`;
       modalDescription.textContent = movie.description;
+      const timeline = timelineByTitle.get(movie.title);
+      modalTimelineDetails.classList.toggle('hidden', !timeline);
+      if (timeline) {
+        modalActionYears.textContent = timeline.actionYears;
+        modalTimelineNote.textContent = timeline.note;
+      }
       modalPoster.src = movie.poster;
       modalPoster.onerror = function() {
         this.src = createSvgFallback(movie.title, movie.phase);
@@ -389,6 +472,23 @@
     detailModal.addEventListener('click', (e) => {
       if (e.target === detailModal) detailModal.classList.add('hidden');
     });
+
+    function setOrderMode(mode) {
+      orderMode = mode;
+      const releaseSelected = mode === 'release';
+      releaseOrderBtn.className = releaseSelected
+        ? 'rounded-full bg-red-700 px-4 py-1.5 text-sm font-semibold text-white transition'
+        : 'rounded-full px-4 py-1.5 text-sm font-semibold text-slate-400 transition hover:text-white';
+      timelineOrderBtn.className = releaseSelected
+        ? 'rounded-full px-4 py-1.5 text-sm font-semibold text-slate-400 transition hover:text-white'
+        : 'rounded-full bg-red-700 px-4 py-1.5 text-sm font-semibold text-white transition';
+      releaseOrderBtn.setAttribute('aria-pressed', String(releaseSelected));
+      timelineOrderBtn.setAttribute('aria-pressed', String(!releaseSelected));
+      render();
+    }
+
+    releaseOrderBtn.addEventListener('click', () => setOrderMode('release'));
+    timelineOrderBtn.addEventListener('click', () => setOrderMode('timeline'));
 
     render();
   </script>
