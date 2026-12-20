@@ -42,4 +42,4 @@ node --test tests/mapGeometry.test.mjs
 
 ## GitHub Pages
 
-In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. The workflow deploys `standalone/` to the project site.
+In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. The workflow runs `npm run build` and deploys `dist/`; the published homepage is built from the root `index.html`. `standalone/index.html` is a separate copy.
