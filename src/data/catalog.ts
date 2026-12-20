@@ -219,6 +219,7 @@ const mcuFilms = addGroup('mcu', 'Marvel Studios main continuity', 'confirmed', 
   ['Thunderbolts*', '2025-05-02', 'Film', undefined, 'mcu-films', 2027],
   ['The Fantastic Four: First Steps', '2025-07-25', 'Film', undefined, 'mcu-alt-films', 2027],
   ['Spider-Man: Brand New Day', '2026-07-31', 'Film', undefined, 'mcu-films', 2027],
+  ['Avengers: Doomsday', '2026-12-18', 'Film', undefined, 'mcu-films', 2027],
 ])
 
 const mcuSeries = addGroup('mcu', 'Marvel Studios television and specials', 'confirmed', 'Earth-616', [
@@ -490,7 +491,6 @@ const sonyAlternate = addGroup('sony', 'Sony alternate live-action reality', 'al
 
 const futureEvents = [
   ...addGroup('mcu', 'Future convergence event', 'confirmed', 'Multiple realities', [
-    ['Avengers: Doomsday', '2026-12-18', 'Film', undefined, 'future-convergence', 2027],
     ['Avengers: Secret Wars', '2027-12-17', 'Film', undefined, 'future-convergence'],
   ], false),
   ...addGroup('animation', 'Spider-Verse films', 'alternate', 'Connected Spider-Verse worlds', [
